@@ -10,13 +10,18 @@ HEALTHCHECK --start-period=60s CMD v="$(/etc/lib/wg_age.sh 2>/dev/null)"; [ -n "
 COPY /root /
 
 # Install bash
-RUN apk add --no-cache -U bash
+RUN apk add --no-cache bash
 
 # Set Bash as the default shell
 SHELL ["/bin/bash", "-c"]
 
 RUN chmod +x /etc/cont-init.d/* /etc/lib/wg_age.sh /etc/services.d/wireguard/* && \
     apk upgrade && \
-    apk add --no-cache wireguard-tools=1.0.20260223-r0 curl jq iptables ip6tables conntrack-tools && \
+    apk add --no-cache \
+      wireguard-tools=1.0.20260223-r0 \
+      curl \
+      jq \
+      iptables=1.8.13-r0 \
+      conntrack-tools=1.4.9-r0 && \
     sed -i '/cmd sysctl -q net.ipv4.conf.all.src_valid_mark=1/s/^\(\t\)/\1# /' /usr/bin/wg-quick && \
     rm -rf /tmp/*
