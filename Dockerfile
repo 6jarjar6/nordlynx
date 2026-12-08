@@ -16,6 +16,7 @@ RUN apk add --no-cache bash=5.3.9-r1
 SHELL ["/bin/bash", "-c"]
 
 RUN chmod +x /etc/cont-init.d/* /etc/lib/wg_age.sh /etc/services.d/wireguard/* && \
+    apk upgrade && \
     apk add --no-cache \
       wireguard-tools=1.0.20260223-r0 \
       curl=8.23.0-r0 \
