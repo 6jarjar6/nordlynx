@@ -1,0 +1,25 @@
+#!/bin/sh
+# Fake `wg` for testing wg_age.sh.
+# Emits controlled `latest-handshakes` output so the parser can be tested
+# without a real WireGuard interface.
+#
+# Env:
+#   FAKE_WG_OUTPUT  - lines to print for `wg show <iface> latest-handshakes`
+#                     (empty/unset => print nothing, i.e. "no peers")
+#   FAKE_WG_FAIL    - if non-empty, exit 1 (simulate wg erroring, e.g. missing iface)
+#   FAKE_WG_FILE    - if set, read output lines from this file instead of FAKE_WG_OUTPUT
+
+if [ "$1" = "show" ]; then
+  if [ -n "${FAKE_WG_FAIL:-}" ]; then
+    exit 1
+  fi
+  if [ -n "${FAKE_WG_FILE:-}" ] && [ -f "${FAKE_WG_FILE}" ]; then
+    cat "${FAKE_WG_FILE}"
+    exit 0
+  fi
+  if [ -n "${FAKE_WG_OUTPUT:-}" ]; then
+    printf '%s\n' "${FAKE_WG_OUTPUT}"
+  fi
+  exit 0
+fi
+exit 0

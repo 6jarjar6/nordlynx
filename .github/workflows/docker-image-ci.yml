@@ -18,7 +18,17 @@ permissions:
   security-events: write
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Run wg_age.sh regression tests
+        run: bash tests/test_wg_age.sh
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Log into DockerHub
